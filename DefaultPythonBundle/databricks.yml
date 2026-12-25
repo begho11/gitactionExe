@@ -1,8 +1,8 @@
-# This is a Declarative Automation Bundle definition for Bundle2.
+# This is a Declarative Automation Bundle definition for DefaultPythonBundle.
 # See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
 bundle:
-  name: Bundle2
-  uuid: 212b01d7-f446-4381-b42d-fa52650b1eb2
+  name: DefaultPythonBundle
+  uuid: bc4ccfdb-1d00-48e8-8347-eee9ae13916e
 
 include:
   - resources/*.yml
@@ -30,8 +30,18 @@ targets:
     workspace:
       host: https://dbc-f909ba8c-3930.cloud.databricks.com
     variables:
-      catalog: workspace
+      catalog: production
       schema: ${workspace.current_user.short_name}
+  stage:
+    # A pre-production environment: real resource names, but its own deploy
+    # location and schema so it doesn't mix with prod.
+    mode: production
+    workspace:
+      host: https://dbc-f909ba8c-3930.cloud.databricks.com
+      root_path: /Workspace/Users/loko57347@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: production
+      schema: stage
   prod:
     mode: production
     workspace:
@@ -39,7 +49,7 @@ targets:
       # We explicitly deploy to /Workspace/Users/loko57347@gmail.com to make sure we only have a single copy.
       root_path: /Workspace/Users/loko57347@gmail.com/.bundle/${bundle.name}/${bundle.target}
     variables:
-      catalog: workspace
+      catalog: production
       schema: prod
     permissions:
       - user_name: loko57347@gmail.com
