@@ -29,8 +29,9 @@ jobs:
       # Deploy the bundle to the "prod" target as defined
       # in the bundle's settings file.
       - run: databricks bundle deploy
-        working-directory: .
+        working-directory: Bundle5
         env:
+          DATABRICKS_HOST: https://dbc-f909ba8c-3930.cloud.databricks.com
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
           DATABRICKS_BUNDLE_TARGET: prod
 
@@ -53,7 +54,8 @@ jobs:
       # Run the Databricks workflow named "sample_job" as defined in the
       # bundle that was just deployed.
       - run: databricks bundle run sample_job --refresh-all
-        working-directory: .
+        working-directory: Bundle5
         env:
+          DATABRICKS_HOST: https://dbc-f909ba8c-3930.cloud.databricks.com
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
           DATABRICKS_BUNDLE_TARGET: prod
