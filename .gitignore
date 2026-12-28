@@ -1,0 +1,12 @@
+# Pipeline-definition exports (.dbpipeline.json) are not supported by Databricks Git folders
+# and block "stage all" commits with "Operation not supported"
+*.dbpipeline.json
+
+# Editor configuration
+.vscode/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+dist/
+*.egg-info/
