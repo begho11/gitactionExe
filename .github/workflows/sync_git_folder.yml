@@ -20,13 +20,13 @@ jobs:
     environment: prod
     env:
       DATABRICKS_AUTH_TYPE: github-oidc
-      DATABRICKS_HOST: ${{ vars.databrickshost }}
+      DATABRICKS_HOST: https://dbc-f909ba8c-3930.cloud.databricks.com
       DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }} # This is the service principal UUID.
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       - uses: databricks/setup-cli@main
       - name: Update git folder
         # Set your workspace path and branch name here
-        run: databricks repos update /Workspace/gitfolder/gitactionExe --branch devbranch
+        run: databricks repos update /Workspace/Users/loko57347@gmail.com/gitfolder/gitactionExe --branch devbranch
         # Set your workspace path and branch name here
-        #run: databricks repos update /Workspace/gitfolder/gitactionExe --branch devbranch
+        #run: databricks repos update /Workspace/users/loko57347@gmail.com/gitfolder/gitactionExe

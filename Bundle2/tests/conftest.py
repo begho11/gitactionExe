@@ -4,6 +4,11 @@ import os, sys, pathlib
 from contextlib import contextmanager
 
 
+# Make the project package importable when tests run without an editable
+# install of the project (e.g. when executed from a compute cluster).
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
+
+
 try:
     from databricks.connect import DatabricksSession
     from databricks.sdk import WorkspaceClient
